@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Générateur de Mèmes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">💀</span>
+        <span class="logo-text">Meme Generator</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="editor">Éditeur</button>
+        <button class="nav-btn" data-tab="gallery">Galerie <span class="gallery-badge" id="galleryBadge">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tab-editor" class="tab-panel active">
+    <div class="editor-layout">
+
+      <aside class="controls-panel">
+
+        <section class="control-section">
+          <h2 class="section-title">01 — Image</h2>
+          <label class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput" accept="image/*" />
+            <div class="upload-inner">
+              <div class="upload-icon-wrap">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <p class="upload-label">Glissez ou cliquez pour uploader</p>
+              <p class="upload-hint">JPG · PNG · GIF · WebP</p>
+            </div>
+          </label>
+          <p class="file-name" id="fileName">Aucun fichier sélectionné</p>
+        </section>
+
+        <section class="control-section">
+          <h2 class="section-title">02 — Texte</h2>
+          <div class="field">
+            <label>Texte haut</label>
+            <input type="text" id="topText" placeholder="TEXTE DU HAUT…" />
+          </div>
+          <div class="field">
+            <label>Texte bas</label>
+            <input type="text" id="bottomText" placeholder="TEXTE DU BAS…" />
+          </div>
+        </section>
+
+        <section class="control-section">
+          <h2 class="section-title">03 — Style</h2>
+
+          <div class="field">
+            <label>Taille de police <span class="field-val" id="fontSizeVal">40px</span></label>
+            <input type="range" id="fontSize" min="16" max="90" value="40" step="1" />
+          </div>
+
+          <div class="field">
+            <label>Épaisseur contour <span class="field-val" id="outlineVal">3px</span></label>
+            <input type="range" id="outlineSize" min="0" max="10" value="3" step="1" />
+          </div>
+
+          <div class="field">
+            <label>Position texte bas <span class="field-val" id="posVal">90%</span></label>
+            <input type="range" id="posBottom" min="50" max="99" value="90" step="1" />
+          </div>
+
+          <div class="field">
+            <label>Couleur du texte</label>
+            <div class="color-swatches">
+              <button class="swatch active" data-color="#ffffff" style="background:#ffffff" title="Blanc"></button>
+              <button class="swatch" data-color="#000000" style="background:#000000" title="Noir"></button>
+              <button class="swatch" data-color="#FFE94A" style="background:#FFE94A" title="Jaune"></button>
+              <button class="swatch" data-color="#FF3C3C" style="background:#FF3C3C" title="Rouge"></button>
+              <button class="swatch" data-color="#3CAAFF" style="background:#3CAAFF" title="Bleu"></button>
+              <button class="swatch" data-color="#3CFF8F" style="background:#3CFF8F" title="Vert"></button>
+              <button class="swatch" data-color="#FF6BFF" style="background:#FF6BFF" title="Rose"></button>
+              <button class="swatch" data-color="#FF9F3C" style="background:#FF9F3C" title="Orange"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Police</label>
+            <select id="fontFamily">
+              <option value="Impact">Impact (classique)</option>
+              <option value="'Arial Black', sans-serif">Arial Black</option>
+              <option value="'Comic Sans MS', cursive">Comic Sans</option>
+              <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+              <option value="'Georgia', serif">Georgia</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <h2 class="section-title">04 — Actions</h2>
+          <div class="action-btns">
+            <button class="btn btn-primary" id="btnDownload">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Télécharger
+            </button>
+            <button class="btn btn-secondary" id="btnSave">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Sauvegarder
+            </button>
+            <button class="btn btn-ghost" id="btnShare">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Partager
+            </button>
+            <button class="btn btn-reset" id="btnReset">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+              Reset
+            </button>
+          </div>
+        </section>
+
+      </aside>
+
+      <section class="preview-panel">
+        <div class="preview-header">
+          <h2 class="section-title">Aperçu en temps réel</h2>
+          <div class="preview-dims" id="previewDims">—</div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🖼️</div>
+            <p>Uploadez une image pour commencer</p>
+          </div>
+          <canvas id="memeCanvas"></canvas>
+        </div>
+        <div class="preview-footer">
+          <span class="tip">💡 Ajustez les paramètres pour voir les modifications en temps réel</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <main id="tab-gallery" class="tab-panel">
+    <div class="gallery-layout">
+      <div class="gallery-header">
+        <h2>Ma Galerie</h2>
+        <p>Vos mèmes sauvegardés — cliquez pour télécharger</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-empty" id="galleryEmpty">
+          <div class="empty-icon">📭</div>
+          <p>Aucun mème sauvegardé.<br/>Créez-en un et cliquez sur "Sauvegarder".</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="shareModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Partager le mème</h3>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+      <div class="share-options">
+        <button class="share-btn" id="shareFb">
+          <span class="share-icon fb-icon">f</span>
+          <span>Facebook</span>
+        </button>
+        <button class="share-btn" id="shareTwitter">
+          <span class="share-icon tw-icon">𝕏</span>
+          <span>Twitter / X</span>
+        </button>
+        <button class="share-btn" id="shareWa">
+          <span class="share-icon wa-icon">✆</span>
+          <span>WhatsApp</span>
+        </button>
+        <button class="share-btn" id="shareCopy">
+          <span class="share-icon cp-icon">⎘</span>
+          <span>Copier le lien</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
